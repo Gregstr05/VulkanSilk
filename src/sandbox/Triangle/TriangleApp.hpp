@@ -68,7 +68,7 @@ public:
                 {0.02f, 0.03f, 0.05f, 1.f});
         vk::BindGraphicsPipeline(info.cmd, pipeline);
         vk::SetViewportScissor(info.cmd, info.extent);
-        vk::PushConstants(info.cmd, layout, VK_SHADER_STAGE_VERTEX_BIT, Transpose(mvp));
+        vk::PushConstants(info.cmd, layout, VK_SHADER_STAGE_VERTEX_BIT, mvp.Transpose());
         vk::Draw(info.cmd, 3);
         vk::EndRenderPass(info.cmd);
     }

@@ -9,8 +9,8 @@
 
 namespace silk {
 
-Swapchain::Swapchain(const VulkanContext& context)
-    : ctx(&context)
+Swapchain::Swapchain(const VulkanContext& context, VulkanContext::ExtentProvider extentProvider)
+    : ctx(&context), requestedExtent(std::move(extentProvider))
 {
     try
     {
@@ -106,11 +106,12 @@ void Swapchain::Recreate()
     }
     else
     {
-        // rare platforms: keep the last extent, clamped into bounds
-        extent.width = std::clamp(
-                extent.width, caps.minImageExtent.width, caps.maxImageExtent.width);
-        extent.height = std::clamp(
-                extent.height, caps.minImageExtent.height, caps.maxImageExtent.height);
+        if (!requestedExtent)
+            throw std::runtime_error("No extent");
+
+        auto lExtent = requestedExtent();
+        extent.width = lExtent.x;
+        extent.height = lExtent.y;
     }
 
     // FIFO is guaranteed

@@ -7,8 +7,8 @@
 #include <cstdio>
 #include <stdexcept>
 
-#include "../app/Application.hpp"
-#include "../app/Runner.hpp"
+#include "Application.hpp"
+#include "Runner.hpp"
 #include "Swapchain.hpp"
 #include "VkSilk.hpp"
 #include "Window.hpp"
@@ -26,7 +26,7 @@ int RunApp(const char* title)
 		desc.instanceExtensions = window.RequiredInstanceExtensions();
 
 		VulkanContext ctx{desc, window.SurfaceProvider()};
-		Swapchain swapchain{ctx};
+		Swapchain swapchain{ctx, window.ExtentProvider()};
 		AppT app;
 		Runner runner{ctx, swapchain, app, window};
 

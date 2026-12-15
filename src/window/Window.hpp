@@ -77,6 +77,8 @@ public:
 
 	[[nodiscard]] std::vector<const char*> RequiredInstanceExtensions() const;
 	[[nodiscard]] VulkanContext::SurfaceProvider SurfaceProvider() const;
+	[[nodiscard]] VulkanContext::ExtentProvider ExtentProvider() const;
+	[[nodiscard]] math::Vector<int, 2> FrameBufferSize() const;
 
 private:
 	GLFWwindow* window = nullptr;

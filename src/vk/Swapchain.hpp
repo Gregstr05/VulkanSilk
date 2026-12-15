@@ -3,6 +3,7 @@
 //
 
 #pragma once
+#include <functional>
 #include <vector>
 
 #include "VkSilk.hpp"
@@ -13,7 +14,7 @@ namespace silk {
 	class Swapchain {
 	public:
 		Swapchain() = default;
-		explicit Swapchain(const VulkanContext& ctx);
+		explicit Swapchain(const VulkanContext& ctx, VulkanContext::ExtentProvider extentProvider);
 		~Swapchain();
 
 		Swapchain(const Swapchain&) = delete;
@@ -39,6 +40,7 @@ namespace silk {
 		std::vector<VkImageView> views;
 		VkFormat format = VK_FORMAT_UNDEFINED;
 		VkExtent2D extent{};
+		VulkanContext::ExtentProvider requestedExtent;
 
 		void Destroy();
 	};

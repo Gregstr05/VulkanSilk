@@ -4,6 +4,7 @@
 
 #pragma once
 #include <functional>
+#include <Vector.hpp>
 #include <vector>
 
 #include <volk.h>
@@ -28,6 +29,7 @@ public:
      * The constructor takes the SurfaceProvider function so that it is window provider agnostic
      */
     using SurfaceProvider = std::function<VkSurfaceKHR(VkInstance)>;
+    using ExtentProvider = std::function<math::Vector<int, 2>()>;
 
     VulkanContext() = default;
     VulkanContext(const ContextDesc& desc, const SurfaceProvider& createSurface);

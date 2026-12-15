@@ -175,4 +175,28 @@ namespace silk {
 		};
 	}
 
+	VulkanContext::ExtentProvider Window::ExtentProvider() const
+	{
+		GLFWwindow* handle = window;
+	    return [handle]() {
+	      int width = 0;
+	      int height = 0;
+
+	      glfwGetFramebufferSize(handle, &width, &height);
+	      return math::Vector<int,2>{width,
+	          height};
+	    };
+	}
+
+	math::Vector<int, 2> Window::FrameBufferSize() const
+	{
+		int width = 0, height = 0;
+		glfwGetWindowSize(window, &width, &height);
+		while (width == 0 && height == 0)
+		{
+			glfwWaitEvents();
+			glfwGetFramebufferSize(window, &width, &height);
+		}
+		return {width, height};
+	}
 }
