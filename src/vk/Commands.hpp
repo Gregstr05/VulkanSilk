@@ -54,9 +54,9 @@ inline void SetViewportScissor(VkCommandBuffer cmd, VkExtent2D extent)
 
 template <typename T>
 inline void PushConstants(VkCommandBuffer cmd, VkPipelineLayout layout,
-        VkShaderStageFlags stages, const T& value)
+        VkShaderStageFlags stages, const T& value, uint32_t offset = 0)
 {
-    vkCmdPushConstants(cmd, layout, stages, 0, sizeof(T), &value);
+    vkCmdPushConstants(cmd, layout, stages, offset, sizeof(T), &value);
 }
 
 inline void Draw(VkCommandBuffer cmd, uint32_t vertexCount,
