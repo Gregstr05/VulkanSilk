@@ -70,6 +70,8 @@ public:
 	[[nodiscard]] bool WasKeyPressed(Key key) const;
 	[[nodiscard]] bool WasKeyReleased(Key key) const;
 
+	[[nodiscard]] detail::WindowState GetWindowState() const;
+
 	[[nodiscard]] bool IsMouseButtonDown(MouseButton button) const;
 	[[nodiscard]] math::Vector2 MousePosition() const;
 	[[nodiscard]] math::Vector2 MouseDelta() const;

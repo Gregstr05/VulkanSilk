@@ -112,6 +112,11 @@ namespace silk {
 		return state.released[static_cast<int>(key)];
 	}
 
+	detail::WindowState Window::GetWindowState() const
+	{
+		return state;
+	}
+
 	bool Window::IsMouseButtonDown(MouseButton button) const
 	{
 		return state.mouseDown[static_cast<int>(button)];
