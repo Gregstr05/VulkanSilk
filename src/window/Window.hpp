@@ -63,6 +63,8 @@ public:
 
 	void PollEvents();
 
+	[[nodiscard]] void* GetRawWindowHandle() const;
+
 	[[nodiscard]] bool TakeResize(); // true exactly once per resize
 	[[nodiscard]] bool IsIconified() const;
 

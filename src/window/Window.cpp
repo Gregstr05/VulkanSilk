@@ -151,6 +151,11 @@ namespace silk {
 		glfwPollEvents();
 	}
 
+	void * Window::GetRawWindowHandle() const
+	{
+		return window;
+	}
+
 	bool Window::TakeResize()
 	{
 		bool was = state.resized;
